@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Candidate",
+  "description": "One scored candidate produced by the Data Scientist Agent.",
+  "type": "object",
+  "required": ["id", "signals_fired", "num_signals", "composite_score", "tier"],
+  "properties": {
+    "id": { "type": "string", "description": "Stable unique id for the candidate." },
+    "cohort": { "type": "string", "description": "Natural grouping key (e.g. region, plan tier) used for peer comparison and group splits." },
+    "features": { "type": "object", "description": "Domain feature values, free-form.", "additionalProperties": true },
+    "signals": { "type": "object", "description": "Per-signal boolean flags, e.g. {\"peer\": true, \"anomaly\": false}.", "additionalProperties": { "type": "boolean" } },
+    "signals_fired": { "type": "string", "description": "Human-readable list of fired signals, e.g. \"peer+temporal\" (the candidate's reasons)." },
+    "num_signals": { "type": "integer", "minimum": 0 },
+    "composite_score": { "type": "number", "description": "0-100 rank-within-tier score." },
+    "tier": { "type": "string", "description": "Tier by number of signals fired (e.g. Critical/High/Medium/Low)." }
+  },
+  "additionalProperties": true
+}

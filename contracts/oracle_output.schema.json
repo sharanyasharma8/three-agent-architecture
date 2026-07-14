@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OracleOutput",
+  "description": "The Product Manager Agent's independent ground-truth verdict for one candidate.",
+  "type": "object",
+  "required": ["id", "verdict", "viable", "review_needed"],
+  "properties": {
+    "id": { "type": "string", "description": "Joins back to the candidate id." },
+    "truth_value": { "description": "Domain-specific measured truth (number, string, or object).", "type": ["number", "string", "object", "null"] },
+    "confidence": { "type": "number", "minimum": 0, "maximum": 1, "description": "Oracle confidence in this verdict." },
+    "verdict": { "type": "string", "enum": ["hit", "miss", "unknown"], "description": "Independent ground-truth call." },
+    "viable": { "type": "boolean", "description": "Is this a genuine, actionable hit per the domain viability rule?" },
+    "review_needed": { "type": "boolean", "description": "Truth value implausible / needs human eyes." },
+    "notes": { "type": "string" }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ValidationSample",
+  "description": "The Data Scientist Agent's handoff to the QA Agent: top-tier targets + lower-tier controls.",
+  "type": "array",
+  "items": {
+    "allOf": [
+      { "$ref": "candidate.schema.json" },
+      {
+        "type": "object",
+        "required": ["sample_cohort"],
+        "properties": {
+          "sample_cohort": {
+            "type": "string",
+            "enum": ["target", "control"],
+            "description": "'target' = top-tier candidate under test; 'control' = lower-tier contrast row that exposes over-fitting."
+          }
+        }
+      }
+    ]
+  }
+}

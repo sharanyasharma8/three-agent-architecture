@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+
+# Generated demo artifacts (regenerate with generate_data.py / run_demo.py)
+examples/**/data/
+examples/**/output/
+
+# Local agent settings
+.claude/settings.local.json

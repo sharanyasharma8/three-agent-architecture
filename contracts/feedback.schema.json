@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Feedback",
+  "description": "The QA Agent's report back to the Data Scientist (and PM) Agents.",
+  "type": "object",
+  "required": ["n_scored", "n_verdicted", "signal_precision", "lift_by_tier", "suggested_signal_deltas"],
+  "properties": {
+    "sample_id": { "type": "string", "description": "Which validation sample this evaluates." },
+    "n_scored": { "type": "integer", "description": "Candidates in the sample." },
+    "n_verdicted": { "type": "integer", "description": "How many got a real (non-unknown) ground-truth verdict — the coverage bound." },
+    "hit_rate_by_tier": { "type": "object", "additionalProperties": { "type": "number" }, "description": "Real-hit fraction per tier." },
+    "lift_by_tier": { "type": "object", "additionalProperties": { "type": "number" }, "description": "Top-tier hit rate vs control, per tier." },
+    "signal_precision": { "type": "object", "additionalProperties": { "type": "number" }, "description": "Per-signal precision." },
+    "signal_recall": { "type": "object", "additionalProperties": { "type": "number" } },
+    "false_positive_rate": { "type": "number" },
+    "suggested_signal_deltas": { "type": "object", "additionalProperties": { "type": "number" }, "description": "Recommended weight/threshold changes per signal, back to the Data Scientist Agent." },
+    "notes": { "type": "string" }
+  },
+  "additionalProperties": true
+}
