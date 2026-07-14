@@ -81,5 +81,9 @@ Agents share **only files**, validated against [`contracts/`](contracts/):
 
 **Golden rule:** each agent owns only its own working folder and touches nothing else
 except via these shared files. The human orchestrator carries files between sessions,
-reviews recommendations, and decides what gets implemented. Keep each iteration in its own
-folder, never modified once complete — that is your reproducibility and audit trail.
+reviews recommendations, and decides what gets implemented.
+
+Every round of the loop is recorded as a frozen, self-contained `iteration_N/` folder —
+inputs, outputs, metrics, and the human's accept/reject decisions — so the whole process is
+reproducible and auditable. The full convention (folder anatomy, `manifest.json`,
+`decisions.md`, the copy-never-modify rule) is specified in [`ITERATIONS.md`](ITERATIONS.md).

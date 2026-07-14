@@ -1,0 +1,21 @@
+{
+  "iteration": 0,
+  "created": "2026-01-15",
+  "note": "Baseline round — the Data Scientist Agent's first hand-crafted signals on the synthetic churn data. Numbers below are the real output of run_demo.py (seed-fixed).",
+  "champion": {
+    "signals": ["usage_drop", "below_cohort", "ticket_anomaly", "seat_underuse"],
+    "weights": { "usage_drop": 1.0, "below_cohort": 1.0, "ticket_anomaly": 1.0, "seat_underuse": 1.0 },
+    "thresholds": { "usage_drop_pct": 40, "below_cohort_ratio": 0.60, "seat_underuse_ratio": 0.30, "isolation_forest_contamination": 0.08 }
+  },
+  "sample": { "n_targets": 300, "n_controls": 200, "seed": 42, "sample_id": "churn_vs_2026-01-15" },
+  "metrics": {
+    "population_base_rate": 0.407,
+    "coverage": "208/208",
+    "hit_rate_by_tier": { "Critical": 0.938, "High": 0.688, "Medium": 0.426, "Low": 0.13 },
+    "lift_by_tier": { "Critical": 2.64, "High": 1.94, "Medium": 1.2, "Low": 0.37 },
+    "signal_precision": { "seat_underuse": 0.787, "usage_drop": 0.714, "below_cohort": 0.586, "ticket_anomaly": 0.519 }
+  },
+  "challenger": null,
+  "provenance": { "code_commit": "<git sha of the run>", "data_snapshot": "generate_data.py seed=7, N=3000" },
+  "next": "iteration_1 — raise usage_drop & seat_underuse weights; halve ticket_anomaly (near base rate)"
+}

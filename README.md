@@ -72,6 +72,8 @@ Most in-house ML teams get at least one of these wrong:
 3. Open a new agent session per role and paste the matching prompt from
    [`prompts/`](prompts/), filling the `{{PLACEHOLDERS}}` with your domain.
 4. Run the loop; the human passes files per the [`contracts/`](contracts/) schemas.
+5. Record each round as a frozen `iteration_N/` folder — see [`ITERATIONS.md`](ITERATIONS.md)
+   for the folder anatomy, `manifest.json`, and `decisions.md` audit-trail convention.
 
 See [`examples/customer-churn/`](examples/customer-churn/) for a fully worked, neutral
 example that shows how specific the filled-in prompts get.
