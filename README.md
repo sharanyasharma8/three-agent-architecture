@@ -75,6 +75,10 @@ Most in-house ML teams get at least one of these wrong:
 5. Record each round as a frozen `iteration_N/` folder — see [`ITERATIONS.md`](ITERATIONS.md)
    for the folder anatomy, `manifest.json`, and `decisions.md` audit-trail convention.
 
+See [`COMMUNICATION.md`](COMMUNICATION.md) for a full worked example of **how the agents talk
+to each other** — the file-by-file hand-offs, the human relay, and the feedback round-trip
+(QA findings → Data Scientist's accept/reject response → ratification).
+
 See [`examples/customer-churn/`](examples/customer-churn/) for a fully worked, neutral
 example that shows how specific the filled-in prompts get.
 

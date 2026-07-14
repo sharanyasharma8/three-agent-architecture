@@ -77,7 +77,9 @@ explainable than a single opaque score.
 ## File contracts and isolation
 
 Agents share **only files**, validated against [`contracts/`](contracts/):
-`candidate` → `validation_sample` → `oracle_output` → `feedback`.
+`candidate` → `validation_sample` → `oracle_output` → `feedback` → `response`. A full
+worked example of the hand-offs and the human relay is in
+[`COMMUNICATION.md`](COMMUNICATION.md).
 
 **Golden rule:** each agent owns only its own working folder and touches nothing else
 except via these shared files. The human orchestrator carries files between sessions,

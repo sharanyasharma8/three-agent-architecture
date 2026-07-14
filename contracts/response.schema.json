@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Response",
+  "description": "The Data Scientist Agent's reply to the QA Agent's feedback — one entry per recommendation, closing the loop. The human ratifies these in decisions.md.",
+  "type": "object",
+  "required": ["iteration", "responses"],
+  "properties": {
+    "iteration": { "type": "integer" },
+    "responses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["recommendation", "decision"],
+        "properties": {
+          "recommendation": { "type": "string", "description": "The QA recommendation being answered (verbatim or referenced)." },
+          "decision": { "type": "string", "enum": ["accept", "partial", "reject", "defer"] },
+          "rationale": { "type": "string", "description": "Why — the technical reasoning." },
+          "change": { "type": "string", "description": "The concrete change to apply next iteration, if accepting/partial (e.g. 'usage_drop weight 1.0 -> 1.4')." }
+        }
+      }
+    },
+    "next_iteration": { "type": "string", "description": "Summary of what iteration_(N+1) will do." }
+  },
+  "additionalProperties": true
+}

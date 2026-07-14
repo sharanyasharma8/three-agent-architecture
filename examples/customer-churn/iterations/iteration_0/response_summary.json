@@ -1,0 +1,25 @@
+{
+  "iteration": 0,
+  "note": "The Data Scientist Agent's reply to the QA Agent's feedback (hop 5). The human ratifies these in decisions.md.",
+  "responses": [
+    {
+      "recommendation": "Lean on seat_underuse (0.79) and usage_drop (0.71) — strongest signals",
+      "decision": "accept",
+      "rationale": "Both well above base rate and stable; they carry the tiering.",
+      "change": "seat_underuse weight 1.0 -> 1.4; usage_drop weight 1.0 -> 1.4"
+    },
+    {
+      "recommendation": "ticket_anomaly is a red herring (0.52, ~base rate) — drop it",
+      "decision": "partial",
+      "rationale": "Agree it's weak, but halve first and confirm next round before removing (avoid over-correcting on one sample).",
+      "change": "ticket_anomaly weight 1.0 -> 0.5"
+    },
+    {
+      "recommendation": "below_cohort is moderate (0.59) — keep",
+      "decision": "accept",
+      "rationale": "Adds independent lift; no change.",
+      "change": "below_cohort weight unchanged at 1.0"
+    }
+  ],
+  "next_iteration": "iteration_1 — reweight per above, re-score, hand a fresh validation_sample to QA"
+}
