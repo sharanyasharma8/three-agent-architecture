@@ -32,6 +32,10 @@ monotonically (the top tier churns at ~2.6× the base rate) and the genuinely pr
 signals are told apart from a **planted red-herring signal** — the whole loop, validated end
 to end. Full walkthrough in [`examples/customer-churn/`](examples/customer-churn/).
 
+> **Reviewing the project?** Follow [`TESTING.md`](TESTING.md) — a guided 5-minute
+> evaluation with the exact expected output and an experiment that proves the loop tracks
+> reality, not a hardcoded story.
+
 ## The team
 
 Think of it as a small product team, where each member is an AI agent in its own
