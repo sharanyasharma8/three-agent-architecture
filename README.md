@@ -18,6 +18,20 @@ data and the ground-truth source; the agents do the rest.
 
 ---
 
+## Quickstart — see it run (≈30 seconds)
+
+```bash
+git clone https://github.com/smandalika/three-agent-architecture
+cd three-agent-architecture/examples/customer-churn
+pip install -r requirements.txt
+python generate_data.py && python run_demo.py
+```
+
+You'll see the QA Agent's verdict on a synthetic dataset: the risk tiers separate
+monotonically (the top tier churns at ~2.6× the base rate) and the genuinely predictive
+signals are told apart from a **planted red-herring signal** — the whole loop, validated end
+to end. Full walkthrough in [`examples/customer-churn/`](examples/customer-churn/).
+
 ## The team
 
 Think of it as a small product team, where each member is an AI agent in its own
