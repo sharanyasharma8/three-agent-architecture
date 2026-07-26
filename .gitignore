@@ -15,3 +15,6 @@ examples/**/output/
 
 # Local agent settings
 .claude/settings.local.json
+
+# Launch marketing copy — keep local, not in the public code repo
+LINKEDIN_POST.md
