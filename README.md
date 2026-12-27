@@ -98,9 +98,11 @@ to each other** — the file-by-file hand-offs, the human relay, and the feedbac
 (QA findings → Data Scientist's accept/reject response → ratification).
 
 See [`examples/customer-churn/`](examples/customer-churn/) for a fully worked, neutral
-example that shows how specific the filled-in prompts get.
+example, and [`examples/fraud-detection/`](examples/fraud-detection/) for a synthetic
+transaction-fraud example using peer, anomaly, temporal, and ratio signals.
 
 ---
 
 **License:** [Apache-2.0](LICENSE). **Status:** early — prompt templates + contracts +
-code skeletons, with a runnable [customer-churn example](examples/customer-churn/).
+code skeletons, with runnable [customer-churn](examples/customer-churn/) and
+[transaction-fraud](examples/fraud-detection/) examples.
