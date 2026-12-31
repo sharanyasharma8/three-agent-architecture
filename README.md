@@ -102,5 +102,19 @@ example that shows how specific the filled-in prompts get.
 
 ---
 
+## Automated regression checks
+
+GitHub Actions now runs the seeded customer-churn example when its templates,
+contracts, prompts or example code change. The workflow regenerates synthetic
+data, executes the Data Scientist → Product Manager → QA hand-off, compares
+coverage, tier hit rates and signal precision with a documented baseline, and
+checks that the planted ticket-anomaly red herring remains weaker than the
+other signals. It uploads the QA hand-off files as a workflow artifact.
+
+This is a deterministic signal/QA regression, not a live LLM model evaluation.
+The framework currently uses human-orchestrated agent sessions and file
+contracts; CI does not call an external LLM or claim to test prompt behaviour
+against a provider model.
+
 **License:** [Apache-2.0](LICENSE). **Status:** early — prompt templates + contracts +
 code skeletons, with a runnable [customer-churn example](examples/customer-churn/).
