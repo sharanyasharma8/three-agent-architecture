@@ -58,12 +58,12 @@ def compare(report: dict[str, Any], baseline: dict[str, Any]) -> dict[str, Any]:
                 "reason": "red-herring comparison could not be evaluated",
             }
         )
-    elif red_herring_value >= max(other_values):
+    elif red_herring_value >= min(other_values):
         failures.append(
             {
                 "field": red_herring,
                 "actual": red_herring_value,
-                "strongest_other_signal": max(other_values),
+                "weakest_other_signal": min(other_values),
                 "reason": "the planted red-herring signal is no longer weaker than the other signals",
             }
         )
