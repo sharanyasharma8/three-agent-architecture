@@ -123,3 +123,24 @@ prove which parts of it are real, in a reproducible loop.**
   we want before going public.
 
 Thanks for reviewing! 🙏
+
+
+## Automated regression in GitHub Actions
+
+The Agent and Model Regression workflow repeats the deterministic customer-churn
+demo on changes to templates, contracts, prompts and example code. It compares
+the resulting QA metrics with the baseline in
+evaluation/customer-churn-baseline.json:
+
+- exact validation sample coverage;
+- hit-rate by risk tier;
+- per-signal precision within a 0.05 absolute tolerance;
+- the planted ticket-anomaly signal must remain weaker than the other signals.
+
+The workflow retains the validation sample, independent oracle output and QA
+feedback as a 90-day artifact. Re-run it with workflow_dispatch to reproduce
+the same check.
+
+The workflow tests the implemented signal and QA pipeline. This repository
+still uses human-orchestrated agents and file hand-offs; it does not execute
+live LLM calls, compare provider model versions or evaluate prompt outputs.

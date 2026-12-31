@@ -1,0 +1,61 @@
+name: Agent and Model Regression
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "templates/**"
+      - "contracts/**"
+      - "prompts/**"
+      - "examples/customer-churn/**"
+      - "scripts/check_regression.py"
+      - "evaluation/**"
+      - ".github/workflows/agent-regression.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "templates/**"
+      - "contracts/**"
+      - "prompts/**"
+      - "examples/customer-churn/**"
+      - "scripts/check_regression.py"
+      - "evaluation/**"
+      - ".github/workflows/agent-regression.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: agent-regression-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  customer-churn-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: examples/customer-churn/requirements.txt
+      - name: Install demo dependencies
+        run: pip install -r examples/customer-churn/requirements.txt
+      - name: Compile example and regression gate
+        run: python -m compileall -q templates examples/customer-churn scripts/check_regression.py
+      - name: Generate deterministic customer-churn data
+        run: python examples/customer-churn/generate_data.py
+      - name: Run Data Scientist, Product Manager and QA demo
+        run: python examples/customer-churn/run_demo.py
+      - name: Compare QA metrics with the seeded example baseline
+        run: python scripts/check_regression.py
+      - name: Upload agent handoff and QA evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: three-agent-regression-${{ github.run_id }}-${{ github.run_attempt }}
+          path: examples/customer-churn/output/
+          if-no-files-found: warn
+          retention-days: 90

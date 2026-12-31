@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "baseline_name": "customer-churn-seeded-demo",
+  "source": "The documented deterministic expected output in TESTING.md",
+  "comparison_tolerance": 0.05,
+  "expected_counts": {
+    "n_scored": 208,
+    "n_verdicted": 208
+  },
+  "hit_rate_by_tier": {
+    "Critical": 0.938,
+    "High": 0.688,
+    "Low": 0.13,
+    "Medium": 0.426
+  },
+  "signal_precision": {
+    "signal_usage_drop": 0.714,
+    "signal_below_cohort": 0.586,
+    "signal_ticket_anomaly": 0.519,
+    "signal_seat_underuse": 0.787
+  },
+  "red_herring_signal": "signal_ticket_anomaly"
+}
